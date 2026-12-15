@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171612">
+<title>Afterlight · Berlin Living Room</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./assets/style.css">
+<script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+<canvas id="room" aria-label="Berlin living room. Drag to look around, scroll to zoom, use WASD to walk." tabindex="0"></canvas>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="mark" viewBox="0 0 44 44"><path d="M4 35h36M8 30a14 14 0 1 1 28 0M11 39h22M22 3v8M5 11l6 5M39 11l-6 5M2 23l5 1M42 23l-5 1M13 5l3 7M31 5l-3 7M4 30h36"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="sunset" viewBox="0 0 24 24"><path d="M2 16h20M6 20h12M6.5 16a5.5 5.5 0 0 1 11 0M12 3v4M3 8l3 3M21 8l-3 3"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.8A9 9 0 0 1 9.2 3.2a9.1 9.1 0 1 0 11.6 11.6Z"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="torch" viewBox="0 0 24 24"><path d="m11 6 7 7-4 1-7 7-4-4 7-7zM14 3l-1 2m8 5-2 1m.5-6.5-2.5 2.5M9 12l3 3"/></symbol>
+<symbol id="feet" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m4 14 2-5 6-2 4 5 4 1m-8-6-2 7 5 3 2 5M10 14l-2 5-4 3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+</defs></svg>
+<main id="hud">
+<header><svg><use href="#mark"/></svg><div><h1>Afterlight <i>·</i> Berlin Living Room</h1><p>AHA-3D <b>·</b> Real-time WebGL</p></div></header>
+<div id="tools">
+<button id="settings" class="glass" aria-expanded="false" aria-controls="drawer"><svg><use href="#tune"/></svg><span>Atmosphere</span></button>
+<button id="expand" class="glass" aria-label="Fullscreen" title="Fullscreen"><svg><use href="#full"/></svg></button>
+</div>
+<aside id="drawer" class="glass" hidden>
+<div class="row"><h2>Atmosphere &amp; Render</h2><small id="fps"></small></div>
+<div id="adjust"></div>
+<label class="row">Quality<select id="quality"><option>Eco</option><option selected>High</option><option>Ultra</option></select></label>
+<footer>Drag to look · Scroll to zoom · 1–6 views<br>WASD to walk · F flashlight · H hide UI</footer>
+</aside>
+<nav aria-label="Explore">
+<div class="glass" id="views" role="group" aria-label="Views"></div>
+<div class="glass" id="moods" role="group" aria-label="Lighting"></div>
+<div class="glass" id="modes">
+<button id="flash" aria-label="Flashlight (F)" aria-pressed="false"><svg><use href="#torch"/></svg></button>
+<button id="walk" aria-label="Walk (WASD)" aria-pressed="false"><svg><use href="#feet"/></svg></button>
+<button id="tour" aria-label="Auto tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Tour</span></button>
+</div>
+</nav>
+<div id="hint" role="status"></div>
+</main>
+<div id="loader"><svg><use href="#mark"/></svg><h1>Afterlight</h1><p>Berlin Living Room</p><div><div id="bar"></div></div><small id="progress">Opening the room</small></div>
+</body></html>
