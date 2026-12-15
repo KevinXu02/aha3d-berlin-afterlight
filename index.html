@@ -10,7 +10,7 @@
 <script type="module" src="./assets/app.js"></script>
 </head>
 <body>
-<canvas id="room" aria-label="Berlin living room. Drag to look around, scroll to zoom, use WASD to walk." tabindex="0"></canvas>
+<canvas id="room" aria-label="Berlin living room. Drag to look around, scroll to zoom, click or press E to interact. WASD locks the mouse to walk. Escape unlocks it." tabindex="0"></canvas>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
 <defs>
 <symbol id="mark" viewBox="0 0 44 44"><path d="M4 35h36M8 30a14 14 0 1 1 28 0M11 39h22M22 3v8M5 11l6 5M39 11l-6 5M2 23l5 1M42 23l-5 1M13 5l3 7M31 5l-3 7M4 30h36"/></symbol>
@@ -34,7 +34,7 @@
 <div class="row"><h2>Atmosphere &amp; Render</h2><small id="fps"></small></div>
 <div id="adjust"></div>
 <label class="row">Quality<select id="quality"><option>Eco</option><option selected>High</option><option>Ultra</option></select></label>
-<footer>Drag to look · Scroll to zoom · 1–6 views<br>WASD to walk · F flashlight · H hide UI</footer>
+<footer>Drag to look · Scroll to zoom · 1–6 views<br>Click / E to interact · F flashlight · H hide UI<br>WASD to walk · Mouse to look · Esc to exit</footer>
 </aside>
 <nav aria-label="Explore">
 <div class="glass" id="views" role="group" aria-label="Views"></div>
@@ -45,6 +45,7 @@
 <button id="tour" aria-label="Auto tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Tour</span></button>
 </div>
 </nav>
+<div id="reticle" hidden></div><div id="action" hidden></div>
 <div id="hint" role="status"></div>
 </main>
 <div id="loader"><svg><use href="#mark"/></svg><h1>Afterlight</h1><p>Berlin Living Room</p><div><div id="bar"></div></div><small id="progress">Opening the room</small></div>
